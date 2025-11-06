@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leverless 格斗控制器横向测评（移动端 v2）</title>
+<style>
+:root{
+  --bg:#fff; --fg:#111; --muted:#666; --card:#fafafa; --accent:#111; --link:#0a84ff; --border:#eee;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b0b0c; --fg:#e9e9ea; --muted:#a2a2a8; --card:#141417; --accent:#fff; --link:#69a8ff; --border:#2a2a30; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans CJK SC","PingFang SC","Microsoft Yahei",sans-serif;line-height:1.65}
+.container{max-width:980px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 8px}
+.lead{color:var(--muted);font-size:0.95rem;margin-bottom:16px}
+.rule{height:1px;background:var(--border);margin:16px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 14px 10px;margin:14px 0}
+.card h2{font-size:1.2rem;margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.badge{background:var(--fg);color:var(--bg);font-weight:700;border-radius:999px;padding:4px 10px;font-size:0.9rem}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:720px){
+  .grid{grid-template-columns:1fr 1fr}
+}
+.slot{display:flex;justify-content:center;align-items:center;min-height:220px;border:1px dashed var(--border);border-radius:12px;background:transparent;position:relative}
+.slot img{max-width:100%;width:100%;height:auto;border-radius:10px}
+.slot .ph{position:absolute;color:var(--muted);font-size:0.92rem}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:0.95rem;margin:8px 0}
+.meta b{font-weight:800}
+.note{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.note h4{margin:10px 0 6px;font-size:1rem}
+.dims{display:grid;grid-template-columns:1fr;gap:8px}
+.dim{padding:8px;border:1px solid var(--border);border-radius:10px;background:transparent}
+.dim h5{margin:0 0 6px;font-size:0.98rem}
+.dim ul{margin:0;padding-left:18px}
+.small{font-size:0.92rem;color:var(--muted)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 2px;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{padding:10px 10px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--card);z-index:1}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.toc a{display:inline-block;padding:6px 10px;border-radius:10px;border:1px solid var(--border);text-decoration:none;color:var(--fg);font-size:0.92rem}
+footer{margin-top:28px;color:var(--muted);font-size:0.86rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Leverless 格斗控制器横向测评</h1>
+<p class="lead">综合评分以 <b>布局 → 键帽与轴 → 接口 → 外观 → 耐用性 → 便携 → DIY → 维护</b> 的优先级计算。分值均为 <b>0–5</b>；出现 <b>3/3.5、4-5</b> 均按 <b>中值</b> 参与计算，不四舍五入。</p>
+
+<div class="toc">
+  <a href="#weights">评分权重</a>
+  <a href="#ranking">综合排名</a>
+  <a href="#fs12">FS12</a>
+  <a href="#jfa">JFA</a>
+  <a href="#razer">Razer</a>
+  <a href="#punk">朋克</a>
+  <a href="#ko">KO</a>
+  <a href="#doio">DOIO</a>
+  <a href="#ha10">HA10</a>
+  <a href="#appendix">附录</a>
+</div>
+
+<div class="rule"></div>
+
+<h2 id="weights">评分权重（从高到低 按照出厂设置，不考虑后期改装）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>维度</th><th>权重</th></tr></thead>
+<tbody>
+<tr><td>布局</td><td><b>8.0</b></td></tr>
+<tr><td>键帽+轴</td><td><b>7.0</b></td></tr>
+<tr><td>接口</td><td><b>6.0</b></td></tr>
+<tr><td>外观</td><td><b>5.0</b></td></tr>
+<tr><td>耐用性</td><td><b>4.0</b></td></tr>
+<tr><td>便携</td><td><b>2.0</b></td></tr>
+<tr><td>DIY</td><td><b>1.5</b></td></tr>
+<tr><td>维护</td><td><b>1.0</b></td></tr>
+</tbody></table></div>
+
+<p class="small"><code>综合分 = ( Σ(维度分 × 权重) ) / (5 × Σ权重) × 100</code></p>
+
+<div class="rule"></div>
+
+<h2 id="ranking">综合评分排名（满分 100）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>型号</th><th>综合分</th></tr></thead>
+<tbody>
+<tr><td><b>Razer</b></td><td><b>79.4</b></td></tr>
+<tr><td><b>DOIO 磁轴系列</b></td><td><b>79.3</b></td></tr>
+<tr><td><b>Varmilo HA10</b></td><td><b>78.8</b></td></tr>
+<tr><td><b>朋克车间定制 v1</b></td><td><b>77.7</b></td></tr>
+<tr><td><b>Victrix Pro KO</b></td><td><b>76.6</b></td></tr>
+<tr><td><b>Victrix Pro FS 12</b></td><td><b>76.0</b></td></tr>
+<tr><td><b>朋克车间定制 微动</b></td><td><b>74.6</b></td></tr>
+<tr><td><b>朋克车间定制 v2</b></td><td><b>73.6</b></td></tr>
+<tr><td><b>Junk Food Arcade</b></td><td><b>69.9</b></td></tr>
+</tbody></table></div>
+
+<div class="rule"></div>
+
+<!-- CARD TEMPLATE START -->
+<section class="card" id="fs12">
+  <h2>Victrix Pro FS 12 <span class="badge">76.0</span></h2>
+  <div class="grid">
+    <div class="slot">
+      <img src="assets/Victrix_Pro_FS_12_radar_en.png" alt="FS12 雷达图">
+      <span class="ph">雷达图</span>
+    </div>
+    <div class="slot">
+      <!-- 占位：替换下行 src 即可 -->
+      <img src="assets/fs12.png" alt="FS12 ">
+      <span class="ph"></span>
+    </div>
+  </div>
+  <div class="meta">
+    <div><b>布局</b>：<b>3/3.5</b></div><div><b>键帽+轴</b>：<b>3</b></div>
+    <div><b>接口</b>：<b>4.9</b></div><div><b>外观</b>：<b>5</b></div>
+    <div><b>耐用性</b>：<b>5</b></div><div><b>便携</b>：<b>1</b></div>
+    <div><b>DIY</b>：<b>2.5</b></div><div><b>维护</b>：<b>4</b></div>
+  </div>
+  <div class="note">
+    <h4>按维度分组备注</h4>
+    <div class="dims">
+      <div class="dim"><h5>布局</h5><ul><li>标准布局；无加按键；机身厚、腿上稳定；有倾斜腕托。</li></ul></div>
+      <div class="dim"><h5>键帽+轴</h5><ul><li>正品三和。</li></ul></div>
+      <div class="dim"><h5>接口</h5><ul><li>PS 认证；耳机口；无 NS 支持；有 tournament lock。</li></ul></div>
+      <div class="dim"><h5>外观</h5><ul><li>灯光设计好看，不是鬼火少年。</li></ul></div>
+      <div class="dim"><h5>耐用性</h5><ul><li>皮卡压过都能用；可换轴座、按键；终生质保。</li></ul></div>
+      <div class="dim"><h5>便携</h5><ul><li>功耗大，对 USB 电流要求高，不便携。</li></ul></div>
+      <div class="dim"><h5>DIY</h5><ul><li>可换轴座；支持 MX / 矮轴；基本无法扩键。</li></ul></div>
+      <div class="dim"><h5>维护</h5><ul><li>白色铝合金+喷涂；湿巾可擦；不怕手汗。</li></ul></div>
+    </div>
+  </div>
+</section>
+<!-- CARD TEMPLATE END -->
+
+<section class="card" id="jfa">
+  <h2>Junk Food Arcade <span class="badge">69.9</span></h2>
+  <div class="grid">
+    <div class="slot"><img src="assets/Junk_Food_Arcade_radar_en.png" alt="JFA 雷达图"><span class="ph">雷达图</span></div>
+    <div class="slot"><img src="assets/jfa.JPG" alt="JFA "><span class="ph"></span></div>
+  </div>
+  <div class="meta">
+    <div><b>布局</b>：<b>2.5/3</b></div><div><b>键帽+轴</b>：<b>4</b></div>
+    <div><b>接口</b>：<b>3/3.5</b></div><div><b>外观</b>：<b>2.5/4</b></div>
+    <div><b>耐用性</b>：<b>4</b></div><div><b>便携</b>：<b>5</b></div>
+    <div><b>DIY</b>：<b>2.5</b></div><div><b>维护</b>：<b>5</b></div>
+  </div>
+  <div class="note">
+    <h4>按维度分组备注</h4>
+    <div class="dims">
+      <div class="dim"><h5>布局</h5><ul><li>太小；只有标准布局；便携取向。</li></ul></div>
+      <div class="dim"><h5>键帽+轴</h5><ul><li>键帽磨砂；convex/concave；支持凯华矮轴；0.5g/1.5mm；可选 amber 0.45g/1mm。</li></ul></div>
+      <div class="dim"><h5>接口</h5><ul><li>普通版不支持 PS5；加钱支持；需手动切换；无 USB 锁/耳机口。</li></ul></div>
+      <div class="dim"><h5>外观</h5><ul><li>裸机可见定制 PCB；社区 PSD 自行设计。</li></ul></div>
+      <div class="dim"><h5>耐用性</h5><ul><li>亚克力 + PCB + 轴 + 按键；正常用不坏。</li></ul></div>
+      <div class="dim"><h5>便携</h5><ul><li>可以揣兜里。</li></ul></div>
+      <div class="dim"><h5>DIY</h5><ul><li>只可换轴。</li></ul></div>
+      <div class="dim"><h5>维护</h5><ul><li>体积小；几乎无维护成本。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="razer">
+  <h2>Razer <span class="badge">79.4</span></h2>
+  <div class="grid">
+    <div class="slot"><img src="assets/Razer_radar_en.png" alt="Razer 雷达图"><span class="ph">雷达图</span></div>
+    <div class="slot"><img src="assets/razor.JPG" alt="Razer "><span class="ph"></span></div>
+  </div>
+  <div class="meta">
+    <div><b>布局</b>：<b>2.5/3</b></div><div><b>键帽+轴</b>：<b>5</b></div>
+    <div><b>接口</b>：<b>4.9</b></div><div><b>外观</b>：<b>4.5</b></div>
+    <div><b>耐用性</b>：<b>3.5</b></div><div><b>便携</b>：<b>4</b></div>
+    <div><b>DIY</b>：<b>2</b></div><div><b>维护</b>：<b>3</b></div>
+  </div>
+  <div class="note">
+    <h4>按维度分组备注</h4>
+    <div class="dims">
+      <div class="dim"><h5>布局</h5><ul><li>按键间距宽；手大友好；手小不友好。</li></ul></div>
+      <div class="dim"><h5>键帽+轴</h5><ul><li>响应快；反馈稳定；顶级手感一档。</li></ul></div>
+      <div class="dim"><h5>接口</h5><ul><li>PS 认证；耳机口；tournament lock；USB-C 接口锁。</li></ul></div>
+      <div class="dim"><h5>外观</h5><ul><li>客制外观常用模板。</li></ul></div>
+      <div class="dim"><h5>耐用性</h5><ul><li>轴体寿命到顶不可更换（可收二手器官捐献）。</li></ul></div>
+      <div class="dim"><h5>便携</h5><ul><li>iPad 大小。</li></ul></div>
+      <div class="dim"><h5>DIY</h5><ul><li>基本贴纸级。</li></ul></div>
+      <div class="dim"><h5>维护</h5><ul><li>注意缝隙沾污；外擦；花纹可能被侵蚀。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="punk">
+  <h2>朋克车间定制 <span class="badge">v1 77.7 / 微动 74.6 / v2 73.6</span></h2>
+  <div class="grid">
+    <div class="slot"><img src="assets/朋克车间定制_radar_en.png" alt="朋克 雷达图"><span class="ph">雷达图</span></div>
+    <div class="slot"><img src="assets/punk.JPG" alt="朋克 "><span class="ph"></span></div>
+  </div>
+  <div class="meta">
+    <div><b>布局</b>：<b>5</b></div><div><b>键帽+轴（v1）</b>：<b>4</b></div>
+    <div><b>键帽+轴（v2）</b>：<b>3</b></div><div><b>键帽+轴（微动）</b>：<b>2.5 / 4</b></div>
+    <div><b>接口</b>：<b>3/4</b></div><div><b>外观</b>：<b>3</b></div>
+    <div><b>耐用性</b>：<b>3</b></div><div><b>便携</b>：<b>3.5</b></div>
+    <div><b>DIY</b>：<b>4</b></div><div><b>维护</b>：<b>5</b></div>
+  </div>
+  <div class="note">
+    <h4>按维度分组备注</h4>
+    <div class="dims">
+      <div class="dim"><h5>布局</h5><ul><li>可按手模定制；有职业选手实测布局库。</li></ul></div>
+      <div class="dim"><h5>键帽+轴</h5><ul><li>v1 我很喜欢；v2 普通；微动 2.5/4。</li></ul></div>
+      <div class="dim"><h5>接口</h5><ul><li>自研 PCB 不支持 PS5；Brook 全平台自动切换；无 USB 锁/耳机口。</li></ul></div>
+      <div class="dim"><h5>外观</h5><ul><li>标准模板；支持面板图定制。</li></ul></div>
+      <div class="dim"><h5>耐用性</h5><ul><li>轴与结构较易损；维修成本一般（北美困难）。</li></ul></div>
+      <div class="dim"><h5>便携</h5><ul><li>需固定运输；重量体积适中；较厚。</li></ul></div>
+      <div class="dim"><h5>DIY</h5><ul><li>加孔、作图、加键换轴都成熟易做。</li></ul></div>
+      <div class="dim"><h5>维护</h5><ul><li>亚克力+轴座；基本无需维护；污渍易擦除。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="ko">
+  <h2>Victrix Pro KO <span class="badge">76.6</span></h2>
+  <div class="grid">
+    <div class="slot"><img src="assets/Victrix_Pro_KO_radar_en.png" alt="KO 雷达图"><span class="ph">雷达图</span></div>
+    <div class="slot"><img src="assets/ko.png" alt="KO "><span class="ph"></span></div>
+  </div>
+  <div class="meta">
+    <div><b>布局</b>：<b>4</b></div><div><b>键帽+轴</b>：<b>2</b></div>
+    <div><b>接口</b>：<b>5</b></div><div><b>外观</b>：<b>4</b></div>
+    <div><b>耐用性</b>：<b>4.5</b></div><div><b>便携</b>：<b>4.5</b></div>
+    <div><b>DIY</b>：<b>3/4.5</b></div><div><b>维护</b>：<b>3.5</b></div>
+  </div>
+  <div class="note">
+    <h4>按维度分组备注</h4>
+    <div class="dims">
+      <div class="dim"><h5>布局</h5><ul><li>标准分布自定义；无 W 跳；腕托桌面有效。</li></ul></div>
+      <div class="dim"><h5>键帽+轴</h5><ul><li>键帽好看但易留指纹；仅 MX。</li></ul></div>
+      <div class="dim"><h5>接口</h5><ul><li>PS 认证；耳机孔；tournament lock；USB 锁；一键切换。</li></ul></div>
+      <div class="dim"><h5>外观</h5><ul><li>灯效可常亮/呼吸；紫色像灭蚊灯；宿舍氛围好。</li></ul></div>
+      <div class="dim"><h5>耐用性</h5><ul><li>正常使用不坏；碰撞无碍；保修。</li></ul></div>
+      <div class="dim"><h5>便携</h5><ul><li>一体化适合携带；自带备件。</li></ul></div>
+      <div class="dim"><h5>DIY</h5><ul><li>门槛低；可改有限。</li></ul></div>
+      <div class="dim"><h5>维护</h5><ul><li>手汗建议手套；用后清洁。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="doio">
+  <h2>DOIO 磁轴系列 <span class="badge">79.3</span></h2>
+  <div class="grid">
+    <div class="slot"><img src="assets/DOIO_磁轴系列_radar_en.png" alt="DOIO 雷达图"><span class="ph">雷达图</span></div>
+    <div class="slot"><img src="assets/doio_02.png" alt="DOIO "><span class="ph"></span></div>
+  </div>
+  <div class="meta">
+    <div><b>布局</b>：<b>4.5/5</b></div><div><b>键帽+轴</b>：<b>4</b></div>
+    <div><b>接口</b>：<b>3</b></div><div><b>外观</b>：<b>5</b></div>
+    <div><b>耐用性</b>：<b>3.5</b></div><div><b>便携</b>：<b>4-5</b></div>
+    <div><b>DIY</b>：<b>1.5</b></div><div><b>维护</b>：<b>2.5</b></div>
+  </div>
+  <div class="note">
+    <h4>按维度分组备注</h4>
+    <div class="dims">
+      <div class="dim"><h5>布局</h5><ul><li>形状规则、厚度适中；覆盖多种布局。</li></ul></div>
+      <div class="dim"><h5>键帽+轴</h5><ul><li>RT 支持；反应非常快；磁轴偶发误触/松防。</li></ul></div>
+      <div class="dim"><h5>接口</h5><ul><li>PC+NS；有 tournament lock、锁线孔；PS5 需验证器并手动调节。</li></ul></div>
+      <div class="dim"><h5>外观</h5><ul><li>主播定制外观与经典款都好看。</li></ul></div>
+      <div class="dim"><h5>耐用性</h5><ul><li>PCB/轴寿命一般；有损坏概率。</li></ul></div>
+      <div class="dim"><h5>便携</h5><ul><li>不同型号 4–5；均较薄。</li></ul></div>
+      <div class="dim"><h5>DIY</h5><ul><li>可换轴；选择不多。</li></ul></div>
+      <div class="dim"><h5>维护</h5><ul><li>缝隙易积尘；酒精/婴儿湿巾会伤漆；注意防尘。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="ha10">
+  <h2>Varmilo HA10 <span class="badge">78.8</span></h2>
+  <div class="grid">
+    <div class="slot"><img src="assets/Varmilo_HA10_radar_en.png" alt="HA10 雷达图"><span class="ph"></span></div>
+    <div class="slot"><img src="assets/ha10.png" alt="HA10 "><span class="ph"></span></div>
+  </div>
+  <div class="meta">
+    <div><b>布局</b>：<b>4.5</b></div><div><b>键帽+轴</b>：<b>5</b></div>
+    <div><b>接口</b>：<b>3.5/4.5</b></div><div><b>外观</b>：<b>3.5</b></div>
+    <div><b>耐用性</b>：<b>4</b></div><div><b>便携</b>：<b>2</b></div>
+    <div><b>DIY</b>：<b>0</b></div><div><b>维护</b>：<b>3.5</b></div>
+  </div>
+  <div class="note">
+    <h4>按维度分组备注</h4>
+    <div class="dims">
+      <div class="dim"><h5>布局</h5><ul><li>紧凑型（窄布局）覆盖广；有 W 跳。</li></ul></div>
+      <div class="dim"><h5>键帽+轴</h5><ul><li>RT 静电容；1/1.5/2mm；网页可调；防抖优于 DOIO；手感接近薄膜但改善明显。</li></ul></div>
+      <div class="dim"><h5>接口</h5><ul><li>普通不支持 PS；Brook 版支持；有 tournament lock 与 USB 锁。</li></ul></div>
+      <div class="dim"><h5>外观</h5><ul><li>黄金朋克车间。</li></ul></div>
+      <div class="dim"><h5>耐用性</h5><ul><li>全金属；有替换件；保修。</li></ul></div>
+      <div class="dim"><h5>便携</h5><ul><li>日本桑限定；不便携。</li></ul></div>
+      <div class="dim"><h5>DIY</h5><ul><li>仅可换原厂按键组件；无第三方选项。</li></ul></div>
+      <div class="dim"><h5>维护</h5><ul><li>记得擦手汗。</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<h2 id="appendix">多场景差异（附录）</h2>
+<p class="small">附录表格请沿用你最终版数据；此处仅保留结构。</p>
+
+</div>
+</body>
+</html>
